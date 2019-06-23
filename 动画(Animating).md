@@ -69,10 +69,10 @@ rect.animate({ ease: '<', delay: '1.5s'}).attr({fill: '#f03'}).animate().dmove(5
 `returns` object
 
 当前动画的的situation(环境)是存储在`situation`对象中
-```
+```js
 rect.animate(3000).move(100, 100);
 rect.fx.situation;
-```js
+```
 可以获得以下值
 - `start`（毫秒级别的开始时间）；
 - `play`（动画是否在运行；true/false）；
@@ -144,3 +144,89 @@ rect.stop();
 // or e.g
 rect.stop(true)
 ```
+停止是不可逆的
+
+## Timing【时机】
+### at()
+return iteself
+如果说你想通过一个额外的事件来控制动画的位置，那么`at()`方法将会非常有用
+```js
+var animation = draw.rect(100, 100).move(50, 50).animate('=').move(200, 200);
+
+document.onmousemove = function(event) {
+  animation.at(event.clientX/1000)
+}
+```
+传给`at()`的第一个参数需要在0～1之间，0代表这动画的开始，1代表着动画的结束，注意，任何在0以下1以上的数值，将被“常规化？”
+
+### delay()【延迟】
+returns itself
+你可以通过向`delay()`方法设置毫秒数，来告知队列中的动画需要延迟多少毫秒执行。
+```js
+rect.animate({ease: '>', delay:'1.5s'}).attr({fill: '#f03'}).delay(500).animate().dmove(50, 50);
+```
+animate的delay参数与delay方法需要区分
+
+### loop()【循环】
+return SVG.FX
+默认情况下`loop()`方法创建和执行循环：
+```js
+rect.animate(3000).move(100, 100).loop()
+```
+但是你也可以预先设定循环的次数
+```js
+rect.animate(3000).move(100, 100).loop(3);
+```
+循环就是从开始到结束再到开始再结束(0->1.0->1.0->1)。
+你也可以传第二个参数表示是反转
+```js
+rect.animate(3000).move(100, 100).loop(3, true);
+```
+
+### once()
+returns itself
+
+最终，你可以在一个指定的位置执行一次指定的动作(action),只要把位置和要执行的放的方法传递给`once`方法。你可以决定你所传递的位置参数是否被立即执行，或者是通过一种动画类型执行
+```js
+// the 0.5 is handled as unease value (you can omit the false)
+rect.animate(3000).move(100, 100).once(0.5, function(pos, eased){
+  // do something
+}, false);
+```
+
+```js
+rect.animate(3000).move(100, 100).once(0.5, function(pos, eased){
+  // do something
+}, true);
+```
+callback函数获得当前位置`uneased`和`eased`
+
+### queue()【插队】
+returns itself
+如果你想调用一个自定义函数在两个动画链之间，你可以使用`queue`把他们串起来。
+rect.animate({ease: '<', delay: '1.5s'}).attr({fill: '#f03'}).queue(function(){
+  this.target().fill('#000');
+  this.dequeue(); //dnot forget to call dequeue when the queue should continue running
+}).animate().dmove(50,50);
+
+----------
+
+## Callbacks
+
+### after/afterAll()
+
+return itself
+你可以通过使用`after()/afterAll()`添加回调
+```js
+rect.animate(3000).move(100, 100).after(function(situation){
+  this.animate().attr({fill: '#f06'});
+});
+// or
+rect.animate(3000).move(100, 100).afterAll(function(){
+  this.animate().attr({fill: '#f06'});
+});
+```
+`after`回调函数的第一个参数是完成情况，afterAll就没有任何参数传入。
+⚠️注意，如果动画一直在执行，`after/afterAll`回调将永远不会被执行。
+`after/afterAll`可以被多次添加，多次执行。
+
