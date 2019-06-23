@@ -227,6 +227,47 @@ rect.animate(3000).move(100, 100).afterAll(function(){
 });
 ```
 `after`回调函数的第一个参数是完成情况，afterAll就没有任何参数传入。
+
 ⚠️注意，如果动画一直在执行，`after/afterAll`回调将永远不会被执行。
 `after/afterAll`可以被多次添加，多次执行。
+
+### during/duringAll()
+returns itself
+如果你想在一个或所有动画执行中执行你的自己的一个动作，你可以使用`during()/duringAll()`这两个方法：
+```js
+var position, from = 100, to = 300;
+
+rect.animate(3000).move(100, 100).during(function(pos, morph, eased, situation){
+  position = from + (to - from ) * pos;
+});
+
+//or
+
+rect.animate(3000).move(100, 100).duringAll(function(pos, morph, eased, situation){
+  position = from + (to - from) * pos;
+});
+```
+
+⚠️注意 参数`pos` 0代表动画的开始，1代表动画的结束
+
+为了简化工作，第二个参数是渐变。这个function接受一个`from`和一个'to'的值作为第一个和第二个参数，它们可以是数值，带单位的，或者16进制颜色。
+```js
+var ellipose = draw.ellipse(100, 100).attr('cx', '20%').fill('#333');
+
+rect.animate(3000).move(100, 100).during(function(pos, morph, eased, situation){
+  // number values
+  ellipse.size(morph(100, 200), morph(100, 50));
+
+  // unit string
+  ellipse.attr('cx',morph('20%', '80%'));
+
+  // hex color strings
+  ellipse.fill(morph('#333', '#ff0066'));
+});
+```
+`eased`:当动画类型和桉树被执行，参数将包含position信息。
+`situation`:最后一个参数保存调用期间与当前相关的当前情况。
+你可以在`during()/duringAll()`多次添加更多应该被执行的函数。
+
+
 
