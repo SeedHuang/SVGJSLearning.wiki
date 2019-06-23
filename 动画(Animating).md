@@ -1,6 +1,15 @@
 # 动画(Animating)[原文](https://svgjs.com/docs/2.7/animating/)
 是元素动起来和使用`attr()`方法来操作元素是一模一样的，唯一的区别是需要多使用一个`animate`方法
 
+索引
+- Method chain(方法链)
+  - attr()
+  - x()
+  - y()
+  - move()
+  - rotate(),
+  - skew()
+
 ## Method chain(方法链)
 这里需要注意的是`animate`方法不会返回一个目标元素而是一个SVG.FX的是实例。让我们来看下如下方法：
 
