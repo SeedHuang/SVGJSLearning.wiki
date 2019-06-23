@@ -1,7 +1,7 @@
 # 动画(Animating)[原文](https://svgjs.com/docs/2.7/animating/)
 是元素动起来和使用`attr()`方法来操作元素是一模一样的，唯一的区别是需要多使用一个`animate`方法
 
-## 方法链
+## Method chain(方法链)
 这里需要注意的是`animate`方法不会返回一个目标元素而是一个SVG.FX的是实例。让我们来看下如下方法：
 
 首先是`attr()`
@@ -43,7 +43,7 @@ function(pos) {return (-Math.cos(pos * Math.PI)/2) + 0.5;}
 ```
 有关更多关于动画加速类型的问题，请查阅[svg.easing.js](https://github.com/svgdotjs/svg.easing.js)插件的github地址。
 
-## 动画animate
+## animate(动画)
 `returns` SVG.FX
 ```
 rect.animate().move(150,150)
@@ -58,3 +58,50 @@ rect.animate(2000, '>', 1000).attr({fill: '#f03'});
 rect.animate({ease: '<', delay; '1.5s'}).attr({fill: '#f03'});
 ```
 默认情况下`duration`将会被设置到`1000`， `ease`类型是`<>`；
+
+你可以通过`animate`进行链式操作：
+```
+rect.animate({ ease: '<', delay: '1.5s'}).attr({fill: '#f03'}).animate().dmove(50,50);
+```
+
+## situation(情景)
+
+`returns` object
+
+当前动画的的situation(环境)是存储在`situation`对象中
+```
+rect.animate(3000).move(100, 100);
+rect.fx.situation;
+```
+可以获得以下值
+- `start`（毫秒级别的开始时间）；
+- `play`（动画是否在运行；true/false）；
+- `pause`（最后一个动画停止时的时间）；
+- `duration`（设置的动画耗时）；
+- `ease`（设置的动画类型的计算）；
+- `finish`（开始+耗时）；
+- `loop`（当前的一个循环，如果是一个数字的话就是倒计时，一共有true，false，数字三种返回值）；
+- `loops`（如果是一个数字，就是总的循环数，一共有true，false，数字三种返回值）；
+- `reverse`（一个动画是否重复播放）；
+- `reversing`（true的话就是当前正在循环中，否则就是false）；
+
+### taget()（目标）
+`returns` SVG.Element
+taget方法返回的是被应用动画的元素。
+```
+rect.fx.target() // returns rect
+```
+
+## Controlling（控制）
+### finish() （完成）
+`returns` itself
+这个方法就是结束整个动画链，所有值都被设置为相应的结束值，并且每个情况都被执行。
+```
+rect.animate().move(200, 200).animate().dmove(50, 50).size(300, 400);
+rect.finsih(); // rect at 250,250 with size 300,400
+```
+
+### pause()
+`returns` itself
+
+
