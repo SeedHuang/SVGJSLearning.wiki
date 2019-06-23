@@ -52,3 +52,9 @@ rect.animate().move(150,150)
 ```
 rect.animate(2000, '>', 1000).attr({fill: '#f03'});
 ```
+
+另外一个可选项是传一个对象进去：
+```
+rect.animate({ease: '<', delay; '1.5s'}).attr({fill: '#f03'});
+```
+默认情况下`duration`将会被设置到`1000`， `ease`类型是`<>`；
