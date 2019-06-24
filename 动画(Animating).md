@@ -1,4 +1,5 @@
 > [原文](https://svgjs.com/docs/2.7/animating/)
+
 是元素动起来和使用`attr()`方法来操作元素是一模一样的，唯一的区别是需要多使用一个`animate`方法
 
 索引
